@@ -1,0 +1,53 @@
+:root {
+  --comment-font-size: 20px;
+  --author-font-size: 18px;
+  --font-family: 'Segoe UI', Arial, sans-serif;
+
+  --comment-color: #ffffff;
+  --author-color: #ffe08a;
+  --comment-bg-color: #161616;
+  --author-bg-color: #202020;
+
+  --comment-border-radius: 10px;
+  --author-border-radius: 10px;
+
+  --comment-padding: 10px;
+  --author-padding: 5px 10px;
+
+  --highlight-base: #333333;
+  --highlight-base2: #888888;
+  --highlight-compact: #333333;
+  --highlight-compact2: #888888;
+
+  --text-shadow: 0 0 black;
+}
+
+body {
+  overflow: hidden;
+}
+
+.highlight-chat {
+  border-top: 3px solid rgba(255, 255, 255, 0.4);
+  width: 100%;
+}
+
+.hl-name {
+  padding: 2px 10px !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

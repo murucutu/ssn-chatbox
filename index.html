@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
+  <meta content="utf-8" http-equiv="encoding" />
+  <title>Social Stream Ninja - Custom Theme</title>
+  <meta name="title" content="Social Stream - Chat Customizado" />
+  <link rel="stylesheet" href="css/custom.css" />
+  <style>
+    body {
+      display: grid;
+      place-items: center;
+      height: 100vh;
+      overflow: hidden;
+      background-color: transparent;
+      margin: 0;
+    }
+    #chatFrame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="chatFrame"></iframe>
+
+  <script>
+    function getParam(name) {
+      const results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.search);
+      return results ? decodeURI(results[1]) : null;
+    }
+
+    function setParam(name, value) {
+      const url = new URL(window.location.href);
+      if (value) {
+        url.searchParams.set(name, value);
+      } else {
+        url.searchParams.delete(name);
+      }
+      return url.toString();
+    }
+
+    const baseParams = [
+      'transparent',
+      'hidemenu',
+      'scale=0.35',
+      'fadein',
+      'hidemenu',
+      'transparent',
+      'hideshadow',
+      'emoji',
+      'compact',
+      'notime',
+      'swipeleft',
+      'color',
+      'noavatar'
+    ].join('&');
+
+    let session = getParam('session');
+    if (session) {
+      const iframe = document.getElementById('chatFrame');
+      iframe.src = `https://socialstream.ninja/dock.html?session=${session}&${baseParams}`;
+    } else {
+      console.warn('Parâmetro "session" não fornecido na URL');
+    }
+  </script>
+</body>
+</html>
